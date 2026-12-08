@@ -2,3 +2,5 @@
 3672 5959 Fulminating Farmland
 277 1103 Foggy Forest
 8005 1965 Perilous Pier
+27797 37974037 Rhythmic Factory
+600 44,52 Obscured Airfield

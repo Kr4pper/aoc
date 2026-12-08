@@ -12,7 +12,7 @@ export class Grid2D<T> {
     constructor(
         height: number,
         width: number,
-        fillValue: T = undefined,
+        fillValue?: T,
     ) {
         this.height = height;
         this.width = width;

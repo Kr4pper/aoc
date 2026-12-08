@@ -18,11 +18,11 @@ const CHECK = green('✓');
 const CROSS = red('X');
 const QUESTION_MARK = yellow('?');
 
-enum Result {
-    Passed,
-    Failed,
-    Skipped,
-}
+const Result = {
+    Passed: "passed",
+    Failed: "failed",
+    Skipped: "skipped",
+} as const;
 
 const fail = (day: number, part: 1 | 2, expected: string, actual: string) =>
     console.error(red(`Day ${day} (Part ${part}): Expected ${expected} but got ${actual}`));
@@ -63,7 +63,7 @@ parser.add_argument('-r', '--runs', {default: 1});
 
     const actual: [string, string, number][] = Array.from({length: expected.length}, (_, idx) => {
         if (expected[idx][0] === '-' && expected[idx][1] === '-') {
-            return [undefined, undefined, 0];
+            return ['', '', 0];
         }
 
         const results = new Set<string>();
@@ -97,7 +97,7 @@ parser.add_argument('-r', '--runs', {default: 1});
         return res;
     });
 
-    const count = (value: Result) => results.reduce((sum, [_, part1, part2]) => sum + +(part1 === value) + +(part2 === value), 0);
+    const count = (value: typeof Result[keyof typeof Result]) => results.reduce((sum, [_, part1, part2]) => sum + +(part1 === value) + +(part2 === value), 0);
     const succeeded = count(Result.Passed);
     const failed = count(Result.Failed);
     const skipped = count(Result.Skipped);
@@ -124,8 +124,8 @@ parser.add_argument('-r', '--runs', {default: 1});
             ['', '', 'Sum', toPrecision(totalElapsed)],
             ['', '', 'Avg', toPrecision(averageElapsed)],
             ['', '', 'Mean', toPrecision(meanElapsed)],
-            ['', '', 'Min', toPrecision(sorted.at(0))],
-            ['', '', 'Max', toPrecision(sorted.at(-1))],
+            ['', '', 'Min', toPrecision(sorted.at(0)!)],
+            ['', '', 'Max', toPrecision(sorted.at(-1)!)],
         ],
         {
             columns: [

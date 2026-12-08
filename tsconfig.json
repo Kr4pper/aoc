@@ -1,12 +1,14 @@
 {
     "compilerOptions": {
-        "rootDir": "src",
-        "outDir": "dist",
-        "module": "CommonJS",
-        "target": "ESNext",
-        "skipLibCheck": true,
-        "downlevelIteration": true,
-        "noImplicitAny": true
+        "rootDir": "./src",
+        "outDir": "./dist",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "target": "esnext",
+        "strict": true,
+        "types": [
+            "*"
+        ]
     },
     "exclude": [
         "**/node_modules"
