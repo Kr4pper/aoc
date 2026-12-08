@@ -1,9 +1,12 @@
 import {ArgumentParser} from 'argparse';
 import {run} from './run';
 
+const now = new Date();
+const nowEastCoast = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 5);
+
 const parser = new ArgumentParser();
-parser.add_argument('-y', '--year', {default: new Date().getFullYear()});
-parser.add_argument('-d', '--day', {default: new Date().getDate()});
+parser.add_argument('-y', '--year', {default: nowEastCoast.getFullYear()});
+parser.add_argument('-d', '--day', {default: nowEastCoast.getDate()});
 parser.add_argument('-s', '--sample', {default: false, action: 'store_const', const: true});
 
 (() => {

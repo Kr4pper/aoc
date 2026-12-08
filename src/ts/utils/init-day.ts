@@ -14,9 +14,12 @@ const template = `export default (rawInput: string): [(number | string)?, (numbe
 };
 `;
 
+const now = new Date();
+const nowEastCoast = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 5);
+
 const parser = new ArgumentParser();
-parser.add_argument('-y', '--year', {default: new Date().getFullYear().toString()});
-parser.add_argument('-d', '--day', {default: new Date().getDate().toString()});
+parser.add_argument('-y', '--year', {default: nowEastCoast.getFullYear().toString()});
+parser.add_argument('-d', '--day', {default: nowEastCoast.getDate().toString()});
 
 (async () => {
     const {year, day: _day} = parser.parse_args();
